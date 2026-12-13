@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Zamana Karşı Tıklama Oyunu</title>
+    <style>
+        body {
+            background-color: #1e1e2e;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .kart {
+            background-color: #2b2b3d;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            width: 300px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+        .arttir { background-color: #00adb5; color: white; }
+        .azalt { background-color: #ff5722; color: white; }
+        .sifirla { background-color: #e53935; color: white; }
+        .baslat { background-color: #4caf50; color: white; width: 100%; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="kart">
+        <button class="baslat" id="baslatBtn" onclick="oyunuBaslat()">🎮 Oyunu Başlat</button>
+        <h3 id="sureYazisi">Kalan Süre: 10</h3>
+        <h1 id="skorYazisi">0</h1>
+
+        <button class="arttir" onclick="skorArttir()">+1 Artır</button>
+        <button class="azalt" onclick="skorAzalt()">-1 Azalt</button>
+        <button class="sifirla" onclick="skorSifirla()">Sıfırla</button>
+    </div>
+
+    <script>
+        let skor = 0;
+        let kalanSure = 10;
+        let zamanlayici;
+        let oyunDevamEdiyor = false;
+
+        function oyunuBaslat() {
+            skor = 0;
+            kalanSure = 10;
+            oyunDevamEdiyor = true;
+
+            document.getElementById("skorYazisi").innerText = skor;
+            document.getElementById("skorYazisi").style.color = "#ffffff";
+            document.getElementById("sureYazisi").innerText = "Kalan Süre: " + kalanSure;
+            document.getElementById("baslatBtn").disabled = true;
+
+            zamanlayici = setInterval(sureDusun, 1000);
+        }
+
+        function sureDusun() {
+            kalanSure--;
+            document.getElementById("sureYazisi").innerText = "Kalan Süre: " + kalanSure;
+
+            if (kalanSure === 0) {
+                clearInterval(zamanlayici);
+                oyunDevamEdiyor = false;
+                alert("⏰ Süre Bitti! Toplam Skorun: " + skor);
+                document.getElementById("baslatBtn").disabled = false;
+            }
+        }
+
+        function skorArttir() {
+            if (oyunDevamEdiyor) {
+                skor++;
+                document.getElementById("skorYazisi").innerText = skor;
+            }
+        }
+
+        function skorAzalt() {
+            if (oyunDevamEdiyor && skor > 0) {
+                skor--;
+                document.getElementById("skorYazisi").innerText = skor;
+            }
+        }
+
+        function skorSifirla() {
+            skor = 0;
+            document.getElementById("skorYazisi").innerText = skor;
+        }
+    </script>
+
+</body>
+</html>
